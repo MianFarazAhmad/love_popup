@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Valentine</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ANIMATED BACKGROUND ELEMENTS */
+body::before {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.3), transparent);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: float 6s ease-in-out infinite;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.2), transparent);
+    border-radius: 50%;
+    bottom: -50px;
+    right: -50px;
+    animation: float 8s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(30px); }
+}
+
+/* CONTAINER */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 40px;
+    border-radius: 30px;
+    text-align: center;
+    width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 {
+    font-size: 60px;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.card p, .card h3 {
+    color: #333;
+    margin: 15px 0;
+    line-height: 1.8;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.card h3 {
+    font-size: 28px;
+    color: #ff1744;
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    font-size: 16px;
+    color: #666;
+}
+
+.card b {
+    font-size: 24px;
+    color: #333;
+    display: block;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+}
+
+/* BUTTONS CONTAINER */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-width: 200px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.yes {
+    background: linear-gradient(135deg, #ff1744, #ff6e40);
+    color: white;
+    position: relative;
+    order: 1;
+}
+
+.yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(255, 23, 68, 0.4);
+}
+
+.yes:active {
+    transform: scale(0.95);
+}
+
+.no {
+    background: linear-gradient(135deg, #f44336, #e91e63);
+    color: white;
+    position: relative;
+    order: 2;
+}
+
+.no:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(244, 67, 54, 0.4);
+}
+
+/* SECOND POPUP */
+.popup {
+    display: none;
+    animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    0% { 
+        opacity: 0;
+        transform: scale(0.8) rotateX(-10deg);
+    }
+    100% { 
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+    }
+}
+
+@keyframes popOut {
+    0% { 
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+    }
+    100% { 
+        opacity: 0;
+        transform: scale(0.5) rotateX(10deg);
+    }
+}
+
+.show {
+    display: block;
+}
+
+/* PLAY BUTTON */
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ff1744, #ff6e40);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    border: none;
+    box-shadow: 0 8px 30px rgba(255, 23, 68, 0.4);
+}
+
+.play-button::after {
+    content: '▶';
+    color: white;
+    font-size: 32px;
+    margin-left: 5px;
+}
+
+.card:hover .play-button {
+    transform: translate(-50%, -50%) scale(1);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        box-shadow: 0 8px 30px rgba(255, 23, 68, 0.4);
+    }
+    50% { 
+        box-shadow: 0 8px 50px rgba(255, 23, 68, 0.7);
+    }
+}
+
+.play-button:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    background: linear-gradient(135deg, #ff6e40, #ff1744);
+}
+
+.play-button:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+@keyframes fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotateZ(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotateZ(720deg);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .card {
+        width: 320px;
+        padding: 35px 25px;
+    }
+    
+    .card h2 {
+        font-size: 45px;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<!-- FIRST CARD -->
+<div class="card" id="mainCard">
+    <h2>🐱💖</h2>
+    <p><b>Will you be my Valentine?</b></p>
+
+    <div class="button-container">
+        <button class="btn yes" onclick="showLove()">Yes</button>
+        <button class="btn no" id="noBtn">No</button>
+    </div>
+</div>
+
+<!-- SECOND CARD -->
+<div class="card popup" id="loveCard">
+    <button class="play-button" id="playBtn"></button>
+    <h2>🥰🌸💞</h2>
+    <h3>Yay! She said YES 💕</h3>
+    <p>
+        This moment just became a beautiful memory ✨<br><br>
+        You are my today, tomorrow, and forever ❤️<br>
+        I love you endlessly 💖
+    </p>
+</div>
+</div>
+
+<script>
+// NO BUTTON RUN AWAY 😄
+const noBtn = document.getElementById("noBtn");
+let clickCount = 0;
+
+noBtn.addEventListener("mouseover", function () {
+    const x = Math.random() * 250 - 125;
+    const y = Math.random() * 250 - 125;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    clickCount++;
+});
+
+// SHOW SECOND POPUP WITH ANIMATION
+function showLove() {
+    const mainCard = document.getElementById("mainCard");
+    const loveCard = document.getElementById("loveCard");
+    
+    mainCard.style.animation = "popOut 0.5s ease forwards";
+    
+    setTimeout(() => {
+        mainCard.style.display = "none";
+        loveCard.classList.add("show");
+        
+        // Trigger confetti or extra animations here
+        triggerHearts();
+    }, 500);
+}
+
+// CONFETTI ANIMATION
+function triggerHearts() {
+    const container = document.querySelector(".container");
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.textContent = "💕";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.top = "-50px";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+        heart.style.pointerEvents = "none";
+        heart.style.zIndex = "999";
+        document.body.appendChild(heart);
+        
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+
+// PLAY BUTTON CLICK
+document.getElementById("playBtn").addEventListener("click", function() {
+    alert("🎵 Playing your love song... 💕");
+    // Add your audio/video playback logic here
+});
+</script>
+
+</body>
+</html>
